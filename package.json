@@ -1,0 +1,44 @@
+{
+  "name": "pydantic-generator",
+  "displayName": "Pydantic Generator",
+  "description": "Generate Pydantic models from SQLAlchemy models",
+  "version": "0.0.1",
+  "publisher": "omar-development",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:extension.generatePydantic"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.generatePydantic",
+        "title": "Generate Pydantic Model"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "extension.generatePydantic",
+          "when": "resourceLangId == python",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.26",
+    "@types/vscode": "^1.107.0",
+    "typescript": "^5.9.3"
+  }
+}
